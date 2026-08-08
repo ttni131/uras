@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAPPY BIRTHDAY URAS! ⚡</title>
+    <!-- Konfeti Efekti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0f0c20;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Arka Plan Neon Glow Parçacıkları */
+        .glow-bg {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(120,75,255,0.4) 0%, rgba(0,0,0,0) 70%);
+            top: 10%;
+            left: 10%;
+            z-index: 1;
+            filter: blur(50px);
+            animation: float 8s infinite alternate;
+        }
+
+        .glow-bg-2 {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(255,0,128,0.3) 0%, rgba(0,0,0,0) 70%);
+            bottom: 10%;
+            right: 10%;
+            z-index: 1;
+            filter: blur(50px);
+            animation: float 6s infinite alternate-reverse;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(30px, 40px); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 30px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #ff007f, #7928ca);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.5);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 15px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #A5B4FC 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        p.sub-text {
+            color: #c7d2fe;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* İnteraktif Pasta & Mum */
+        .cake-wrapper {
+            position: relative;
+            margin: 20px auto 30px;
+            width: 120px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .cake-wrapper:hover {
+            transform: scale(1.08);
+        }
+
+        .cake-icon {
+            font-size: 90px;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+        }
+
+        .flame {
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 24px;
+            animation: flicker 0.6s infinite alternate;
+            transition: opacity 0.5s;
+        }
+
+        .flame.off {
+            opacity: 0;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); opacity: 0.9; }
+            100% { transform: translateX(-50%) scale(1.2); opacity: 1; }
+        }
+
+        /* Butonlar */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(79, 70, 229, 0.6);
+            background: linear-gradient(90deg, #4338ca, #6d28d9);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: none;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Gizli Mesaj Kutusu */
+        .secret-card {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, margin 0.3s;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            text-align: left;
+            padding: 0 20px;
+        }
+
+        .secret-card.open {
+            max-height: 200px;
+            margin-top: 15px;
+            padding: 20px;
+            border: 1px dashed rgba(255,255,255,0.2);
+        }
+
+        .secret-card p {
+            font-size: 0.95rem;
+            color: #e0e7ff;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 25px;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-bg"></div>
+    <div class="glow-bg-2"></div>
+
+    <div class="container">
+        <span class="badge">🔥 BUGÜN SENİN GÜNÜN</span>
+        <h1>İYİ Kİ DOĞDUN<br>URAS!</h1>
+        
+        <!-- Pasta ve Söndürülebilir Mumu -->
+        <div class="cake-wrapper" onclick="blowCandle()" title="Muma tıkla ve söndür!">
+            <div class="flame" id="flame">🔥</div>
+            <div class="cake-icon">🎂</div>
+        </div>
+
+        <p class="sub-text" id="status-text">
+            Muma tıkla, bir dilek tut ve kutlamayı başlat! ✨
+        </p>
+
+        <div class="btn-group">
+            <button class="btn" onclick="megaConfetti()">
+                <i class="fa-solid fa-rocket"></i> KUTLAMAYI PATLAT!
+            </button>
+            <button class="btn btn-secondary" onclick="toggleSecret()">
+                <i class="fa-solid fa-envelope-open-text"></i> Özel Mesajı Oku
+            </button>
+        </div>
+
+        <!-- Tıklayınca Açılan Gizli Kart -->
+        <div class="secret-card" id="secretCard">
+            <p><strong>Eyvallah Kankam! 👑</strong></p>
+            <p style="margin-top: 5px;">
+                Yeni yaşın sana sağlık, bol şans ve hak ettiğin tüm başarıları getirsin. Birlikte daha yapacak çok proje, atılacak çok macera var. İyi ki varsın!
+            </p>
+        </div>
+
+        <div class="footer">
+            Designed for URAS ❤️
+        </div>
+    </div>
+
+    <script>
+        let blown = false;
+
+        // Otomatik Açılış Konfetisi
+        window.onload = () => {
+            setTimeout(megaConfetti, 400);
+        };
+
+        // Mumu Söndürme Fonksiyonu
+        function blowCandle() {
+            const flame = document.getElementById('flame');
+            const statusText = document.getElementById('status-text');
+
+            if (!blown) {
+                flame.classList.add('off');
+                statusText.innerHTML = "🎉 Dileğin kabul oldu! Kral adamsın Uras!";
+                statusText.style.color = "#4ade80";
+                blown = true;
+                megaConfetti();
+            } else {
+                flame.classList.remove('off');
+                statusText.innerHTML = "Muma tıkla, bir dilek tut ve kutlamayı başlat! ✨";
+                statusText.style.color = "#c7d2fe";
+                blown = false;
+            }
+        }
+
+        // Mega Konfeti Patlaması
+        function megaConfetti() {
+            var count = 200;
+            var defaults = { origin: { y: 0.7 } };
+
+            function fire(particleRatio, opts) {
+                confetti(Object.assign({}, defaults, opts, {
+                    particleCount: Math.floor(count * particleRatio)
+                }));
+            }
+
+            fire(0.25, { spread: 26, startVelocity: 55 });
+            fire(0.2, { spread: 60 });
+            fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+            fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+            fire(0.1, { spread: 120, startVelocity: 45 });
+        }
+
+        // Özel Mesajı Aç/Kapat
+        function toggleSecret() {
+            const card = document.getElementById('secretCard');
+            card.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
